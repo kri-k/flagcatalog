@@ -1,0 +1,1 @@
+"""Runnable flagcatalog examples."""

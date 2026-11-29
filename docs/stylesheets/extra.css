@@ -1,0 +1,9 @@
+:root { --md-text-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.md-grid { max-width: 72rem; }
+.hero { padding: 3rem 0 2.5rem; max-width: 52rem; }
+.hero h1 { font-weight: 800; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.07; letter-spacing: -.05em; color: var(--md-default-fg-color); margin: .7rem 0 1rem; }
+.hero p { font-size: 1.08rem; line-height: 1.7; }
+.eyebrow { color: var(--md-primary-fg-color); font-size: .63rem; font-weight: 750; letter-spacing: .14em; }
+.md-typeset .md-button { border-radius: .4rem; font-size: .8rem; margin: .4rem .5rem .4rem 0; }
+.md-typeset .grid.cards > ul > li { border-radius: .65rem; padding: 1.15rem; }
+.md-typeset pre > code { border-radius: .5rem; }

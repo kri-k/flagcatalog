@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Search configuration</title><style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;
+background:light-dark(#f4f7f8,#101c22);color:light-dark(#172f39,#e0eef1)}
+body{max-width:960px;margin:auto;padding:48px 24px}h1{font-size:clamp(2rem,5vw,3.5rem);
+letter-spacing:-.045em;margin:12px 0}header{margin-bottom:40px}
+.eyebrow{color:light-dark(#087e82,#79dad4);text-transform:uppercase;letter-spacing:.16em;
+font-size:.75rem;font-weight:700}.card{background:light-dark(white,#192b34);
+border:1px solid light-dark(#dae5e8,#304a56);border-radius:16px;padding:24px;margin:18px 0}
+h2{margin:8px 0;overflow-wrap:anywhere}p{line-height:1.65;white-space:pre-wrap}
+.meta{color:light-dark(#45636e,#abc5ce);font-size:.85rem}pre{overflow:auto;padding:16px;
+border-radius:8px;background:light-dark(#eef4f5,#0e1e26)}summary{cursor:pointer}
+.group{margin:24px 0}.group>summary{font-size:1.15rem;font-weight:700;
+overflow-wrap:anywhere;padding:12px 0}.count{font-size:.8rem;font-weight:400;opacity:.7;
+margin-left:12px}.branch{border-left:2px solid light-dark(#c7dedf,#365861);
+padding-left:20px;margin-left:6px}summary:focus-visible{outline:2px solid #087e82;
+outline-offset:4px}@media(max-width:600px){body{padding:24px 12px}.branch{padding-left:10px}
+.card{padding:16px}}
+.toc{padding:20px 24px;border:1px solid light-dark(#c7dedf,#365861);
+border-radius:16px;margin-bottom:32px}.toc>summary{font-weight:700}.toc ul{list-style:none;
+padding-left:20px}.toc li{margin:10px 0;overflow-wrap:anywhere}
+a{color:light-dark(#087e82,#79dad4)}.card{scroll-margin-top:24px}
+.card:target{outline:3px solid light-dark(#087e82,#79dad4)}
+code{font-size:.9rem}footer{margin-top:40px;font-size:.8rem;opacity:.7}
+</style></head><body><header><div class="eyebrow">flagcatalog · catalog</div><h1>Search configuration</h1><p>5 flags · Definitions and declared defaults</p></header><nav aria-label="Flag structure"><details class="toc" open><summary>Flag structure</summary><ul><li><details open><summary>Search</summary><ul><li><a href="#flag-6e65775f72616e6b6572">new_ranker</a></li><li><a href="#flag-706167655f73697a65">page_size</a></li><li><a href="#flag-72616e6b696e675f6d6f6465">ranking_mode</a></li><li><details open><summary>Filters</summary><ul><li><a href="#flag-63617465676f72696573">categories</a></li><li><a href="#flag-6361636865">cache</a></li></ul></details></li></ul></details></li></ul></details></nav><main><details class="group" open><summary>Search<span class="count">5 flags</span></summary><div class="branch"><article class="card" id="flag-6e65775f72616e6b6572" tabindex="-1"><h2>new_ranker</h2><p>Use the experimental ranking model.</p><p class="meta">Task: SEARCH-42</p><p>Default: <code>false</code></p><details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;boolean&quot;
+}</pre></details></article>
+<article class="card" id="flag-706167655f73697a65" tabindex="-1"><h2>page_size</h2><p>Maximum number of results returned on one page.</p><p class="meta">Task: SEARCH-42</p><p>Default: <code>20</code></p><details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;integer&quot;,
+  &quot;minimum&quot;: 1,
+  &quot;maximum&quot;: 100
+}</pre></details></article>
+<article class="card" id="flag-72616e6b696e675f6d6f6465" tabindex="-1"><h2>ranking_mode</h2><p>Select the ranking strategy.</p><p class="meta">Task: SEARCH-42</p><p>Default: <code>&quot;relevance&quot;</code></p><details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;string&quot;,
+  &quot;enum&quot;: [
+    &quot;relevance&quot;,
+    &quot;recent&quot;,
+    &quot;popular&quot;
+  ]
+}</pre></details></article>
+<details class="group" open><summary>Filters<span class="count">2 flags</span></summary><div class="branch"><article class="card" id="flag-63617465676f72696573" tabindex="-1"><h2>categories</h2><p>Categories offered in the search filters.</p><p class="meta">Task: SEARCH-42</p><p>Default: <code>[&quot;books&quot;, &quot;music&quot;, &quot;games&quot;]</code></p><details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;array&quot;,
+  &quot;items&quot;: {
+    &quot;type&quot;: &quot;string&quot;
+  },
+  &quot;uniqueItems&quot;: true
+}</pre></details></article>
+<article class="card" id="flag-6361636865" tabindex="-1"><h2>cache</h2><p>Cache settings for search responses.</p><p class="meta">Task: SEARCH-42</p><p>Default: <code>{&quot;enabled&quot;: true, &quot;ttl_seconds&quot;: 60}</code></p><details><summary>JSON Schema</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;enabled&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;ttl_seconds&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0
+    }
+  },
+  &quot;required&quot;: [
+    &quot;enabled&quot;,
+    &quot;ttl_seconds&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</pre></details></article></div></details></div></details></main><footer>Generated by flagcatalog. These definitions do not represent runtime flag states.</footer>
+<script>
+(() => {
+  function reveal() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target || !target.matches('article.card')) return;
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName === 'DETAILS') parent.open = true;
+    }
+    target.scrollIntoView({block: 'start'});
+    target.focus({preventScroll: true});
+  }
+  window.addEventListener('hashchange', reveal);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('.toc a');
+    if (link && link.hash === location.hash) reveal();
+  });
+  reveal();
+})();
+</script>
+</body></html>

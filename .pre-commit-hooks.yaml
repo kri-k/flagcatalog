@@ -1,0 +1,7 @@
+- id: flagcatalog-docs
+  name: Check feature flag documentation
+  entry: flagcatalog
+  language: python
+  pass_filenames: false
+  always_run: true
+  description: Generate or check a feature flag catalog (configure target and output in args).

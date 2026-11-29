@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flagcatalog"
+version = "0.1.0"
+description = "Declarative, typed feature flag catalogs with contextual metadata"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["feature-flags", "enum", "configuration", "metadata"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/kri-k/flagcatalog"
+Documentation = "https://kri-k.github.io/flagcatalog/"
+Repository = "https://github.com/kri-k/flagcatalog"
+Issues = "https://github.com/kri-k/flagcatalog/issues"
+Changelog = "https://github.com/kri-k/flagcatalog/blob/main/CHANGELOG.md"
+
+[project.scripts]
+flagcatalog = "flagcatalog.cli:main"
+
+[project.optional-dependencies]
+browser = ["pytest-playwright>=0.7,<1"]
+validation = ["jsonschema>=4.23,<5"]
+test = ["markdown>=3.7,<4", "pre-commit>=4,<5", "pytest>=8.3,<10", "pytest-cov>=6,<8", "jsonschema>=4.23,<5"]
+dev = [
+  "flagcatalog[test,docs]",
+  "ruff>=0.11,<1", "mypy>=1.15,<3", "types-jsonschema>=4.23",
+  "build>=1.2,<2", "twine>=6,<8",
+]
+docs = ["mkdocs-material>=9.6,<10", "mkdocstrings[python]>=0.29,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flagcatalog"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/tests_browser", "/scripts", "/SECURITY.md", "/examples", "/src", "/tests", "/docs", "/README.md", "/LICENSE", "/CHANGELOG.md", "/CONTRIBUTING.md", "/mkdocs.yml", "/pyproject.toml", "/.pre-commit-hooks.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers -ra"
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["flagcatalog"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 95
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/flagcatalog", "tests/typing/usage.py"]

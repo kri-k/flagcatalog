@@ -1,0 +1,67 @@
+{
+  "format_version": 1,
+  "flags": [
+    {
+      "name": "express",
+      "description": "Offer one-click checkout to eligible customers.",
+      "task": "PAY-123",
+      "headers": [
+        "Checkout"
+      ],
+      "schema": {
+        "type": "boolean"
+      },
+      "default_value": false
+    },
+    {
+      "name": "saved_payment_methods",
+      "description": "Allow customers to reuse saved payment methods.",
+      "task": "PAY-123",
+      "headers": [
+        "Checkout"
+      ],
+      "schema": {
+        "type": "boolean"
+      },
+      "default_value": true
+    },
+    {
+      "name": "email_receipts",
+      "description": "Send an email receipt after payment.",
+      "task": "PAY-145",
+      "headers": [
+        "Checkout",
+        "Receipts"
+      ],
+      "schema": {
+        "type": "boolean"
+      },
+      "default_value": false
+    },
+    {
+      "name": "pdf_receipts",
+      "description": "Attach a downloadable PDF receipt.",
+      "task": "PAY-145",
+      "headers": [
+        "Checkout",
+        "Receipts"
+      ],
+      "schema": {
+        "type": "boolean"
+      },
+      "default_value": false
+    },
+    {
+      "name": "maintenance",
+      "description": "Temporarily disable new checkout sessions.",
+      "task": "OPS-12",
+      "headers": [
+        "Operations"
+      ],
+      "schema": {
+        "type": "boolean"
+      },
+      "default_value": false
+    }
+  ]
+}

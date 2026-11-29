@@ -1,0 +1,64 @@
+site_url: https://kri-k.github.io/flagcatalog/
+repo_url: https://github.com/kri-k/flagcatalog
+site_name: flagcatalog
+site_description: Feature flags, clearly defined. A typed catalog for Python.
+strict: true
+theme:
+  name: material
+  language: en
+  font: false
+  icon:
+    logo: material/flag-outline
+  palette:
+    - scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+nav:
+  - Home: index.md
+  - Learn:
+      - Getting started: getting-started.md
+      - Declaration guide: guide.md
+      - Generate documentation: generation.md
+      - Design & compatibility: design.md
+  - Reference: api.md
+  - Contributing: contributing.md
+  - Releasing: releasing.md
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: false
+            show_root_heading: true
+            heading_level: 2
+            members_order: source
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - toc:
+      permalink: true
+extra_css:
+  - stylesheets/extra.css

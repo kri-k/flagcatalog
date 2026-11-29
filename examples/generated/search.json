@@ -1,0 +1,99 @@
+{
+  "format_version": 1,
+  "flags": [
+    {
+      "name": "new_ranker",
+      "description": "Use the experimental ranking model.",
+      "task": "SEARCH-42",
+      "headers": [
+        "Search"
+      ],
+      "schema": {
+        "type": "boolean"
+      },
+      "default_value": false
+    },
+    {
+      "name": "page_size",
+      "description": "Maximum number of results returned on one page.",
+      "task": "SEARCH-42",
+      "headers": [
+        "Search"
+      ],
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "default_value": 20
+    },
+    {
+      "name": "ranking_mode",
+      "description": "Select the ranking strategy.",
+      "task": "SEARCH-42",
+      "headers": [
+        "Search"
+      ],
+      "schema": {
+        "type": "string",
+        "enum": [
+          "relevance",
+          "recent",
+          "popular"
+        ]
+      },
+      "default_value": "relevance"
+    },
+    {
+      "name": "categories",
+      "description": "Categories offered in the search filters.",
+      "task": "SEARCH-42",
+      "headers": [
+        "Search",
+        "Filters"
+      ],
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "default_value": [
+        "books",
+        "music",
+        "games"
+      ]
+    },
+    {
+      "name": "cache",
+      "description": "Cache settings for search responses.",
+      "task": "SEARCH-42",
+      "headers": [
+        "Search",
+        "Filters"
+      ],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "ttl_seconds": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "enabled",
+          "ttl_seconds"
+        ],
+        "additionalProperties": false
+      },
+      "default_value": {
+        "enabled": true,
+        "ttl_seconds": 60
+      }
+    }
+  ]
+}
